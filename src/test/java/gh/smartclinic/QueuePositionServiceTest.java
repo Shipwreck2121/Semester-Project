@@ -48,4 +48,30 @@ class QueuePositionServiceTest {
         assertEquals(0, service.positionOf(13, entries));
         assertEquals(0, service.positionOf(99, entries));
     }
+    @Test
+void servedPatientsDoNotAffectWaitingPatientPosition() {
+    var entries = java.util.List.of(
+        new QueueEntry(10, QueueEntry.Status.SERVED),
+        new QueueEntry(11, QueueEntry.Status.WAITING),
+        new QueueEntry(12, QueueEntry.Status.SERVED),
+        new QueueEntry(13, QueueEntry.Status.WAITING)
+    );
+
+    QueuePositionService service = new QueuePositionService();
+
+    assertEquals(2, service.positionOf(13, entries));
+}
+@Test
+void calledPatientsDoNotAffectWaitingPatientPosition() {
+    var entries = java.util.List.of(
+        new QueueEntry(10, QueueEntry.Status.CALLED),
+        new QueueEntry(11, QueueEntry.Status.WAITING),
+        new QueueEntry(12, QueueEntry.Status.CALLED),
+        new QueueEntry(13, QueueEntry.Status.WAITING)
+    );
+
+    QueuePositionService service = new QueuePositionService();
+
+    assertEquals(2, service.positionOf(13, entries));
+}
 }
