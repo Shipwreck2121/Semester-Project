@@ -1,0 +1,1 @@
+package gh.smartclinic; import java.util.List; import org.springframework.data.jpa.repository.JpaRepository; public interface QueueEntryRepository extends JpaRepository<QueueEntry,Long>{List<QueueEntry> findByStatusOrderByQueueNumberAsc(QueueEntry.Status status);}
